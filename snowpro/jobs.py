@@ -265,6 +265,22 @@ def plan_verify(batch_size: int = 8, redo: bool = False) -> None:
 
 
 # --------------------------------------------------------------------------- packets
+def _interleave_domains(rows: list[sqlite3.Row]) -> list[sqlite3.Row]:
+    """Order jobs so any prefix (a --limit run, a run cut short by a usage limit) covers all
+    domains in proportion: round r holds each topic's r-th job, spread evenly by domain."""
+    rounds: dict[int, dict[str, list]] = {}
+    seen: dict[str, int] = {}
+    for r in rows:
+        rnd = seen.get(r["topic_id"], 0)
+        seen[r["topic_id"]] = rnd + 1
+        rounds.setdefault(rnd, {}).setdefault(r["topic_id"].split(".")[0], []).append(r)
+    out = []
+    for rnd in sorted(rounds):
+        keyed = [((i + 0.5) / len(js), dom, j) for dom, js in rounds[rnd].items() for i, j in enumerate(js)]
+        out += [j for _, _, j in sorted(keyed, key=lambda x: (x[0], x[1]))]
+    return out
+
+
 def pending_jobs(conn: sqlite3.Connection, kind: str, limit: int | None = None,
                  include_failed: bool = False, distinct_topics: bool = False) -> list[sqlite3.Row]:
     statuses = ("pending", "failed") if include_failed else ("pending",)
@@ -272,6 +288,8 @@ def pending_jobs(conn: sqlite3.Connection, kind: str, limit: int | None = None,
         f"SELECT * FROM jobs WHERE kind=? AND status IN ({','.join('?' * len(statuses))}) ORDER BY job_id",
         (kind, *statuses),
     ).fetchall()
+    if kind == "generate":
+        rows = _interleave_domains(rows)
     if distinct_topics:
         seen, picked = set(), []
         for r in rows:
