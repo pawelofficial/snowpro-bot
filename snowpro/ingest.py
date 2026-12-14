@@ -99,7 +99,8 @@ def _check_shape(q: dict) -> tuple[list[str], dict]:
         problems.append("stem refers to option letters")
     stem = SELECT_SUFFIX_RE.sub("", stem).rstrip()
     if qtype == "multiple" and n_correct in COUNT_WORDS:
-        words = set(re.findall(r"\b(two|three)\b", stem.lower()))
+        # Only the ask counts ("Which two ...", "select three ..."), not numbers in the scenario.
+        words = set(re.findall(r"\b(?:which|what|select|choose|identify|pick)\s+(two|three)\b", stem.lower()))
         if words and words != {COUNT_WORDS[n_correct].lower()}:
             problems.append(f"stem asks for {'/'.join(words)} but {n_correct} options are correct")
         stem += f" (Select {COUNT_WORDS[n_correct]}.)"
