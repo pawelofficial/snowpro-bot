@@ -1,0 +1,2320 @@
+{
+  "exam": "SnowPro Core COF-C03",
+  "source_pdf": "SnowProCoreStudyGuideC03.pdf",
+  "guide_last_updated": "July 8, 2026",
+  "domains": [
+    {
+      "id": "1.0",
+      "name": "Snowflake AI Data Cloud Features and Architecture",
+      "objectives": [
+        {
+          "id": "1.1",
+          "name": "Describe and use the Snowflake architecture",
+          "items": [
+            {
+              "name": "Cloud Services layer",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Compute layer",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Database Storage layer",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Compare and contrast the different Snowflake editions",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "name": "Use Snowflake Interfaces and tools",
+          "items": [
+            {
+              "name": "Snowsight",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Snowflake CLI",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "IDE integrations (e.g., Visual Studio Code)",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "name": "Differentiate Snowflake object hierarchy and types",
+          "items": [
+            {
+              "name": "Organization and account objects",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Database objects",
+              "note": null,
+              "children": [
+                {
+                  "name": "Stages",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Schemas",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Tables",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Views",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "User-Defined Functions (UDFs)",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "File formats",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Stored procedures",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Pipes",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Shares",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Sequences",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "ML models",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Applications",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Session and context variables",
+              "note": null,
+              "children": [
+                {
+                  "name": "Parameter hierarchy",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Parameter precedence",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "name": "Configure virtual warehouses",
+          "items": [
+            {
+              "name": "Types",
+              "note": null,
+              "children": [
+                {
+                  "name": "Snowpark Optimized",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Standard (Gen 1 and Gen 2)",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Default warehouse for Notebooks",
+                  "note": "Feature will not be tested until it's globally GA",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Scaling policies",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Warehouse type and configurations based on use cases",
+              "note": null,
+              "children": [
+                {
+                  "name": "Ad-hoc queries",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Data loading",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "BI and reporting",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Best practices",
+              "note": null,
+              "children": [
+                {
+                  "name": "Sizing (up, down)",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Scaling (in, out)",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Auto-Suspend",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Workloads",
+                  "note": null,
+                  "children": [
+                    {
+                      "name": "Different teams",
+                      "note": null,
+                      "children": []
+                    },
+                    {
+                      "name": "High concurrency",
+                      "note": null,
+                      "children": []
+                    },
+                    {
+                      "name": "Complex queries",
+                      "note": null,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "name": "Explain Snowflake storage concepts",
+          "items": [
+            {
+              "name": "Micro-partitions",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Data clustering",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Table types",
+              "note": null,
+              "children": [
+                {
+                  "name": "Permanent",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Temporary",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Transient",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Apache Iceberg",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "External",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Dynamic",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Views types",
+              "note": null,
+              "children": [
+                {
+                  "name": "Standard",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Materialized",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Secure",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.6",
+          "name": "Explain AI/ML and application development features",
+          "items": [
+            {
+              "name": "Snowflake Notebooks",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Streamlit in Snowflake",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Snowpark",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Snowflake Cortex",
+              "note": null,
+              "children": [
+                {
+                  "name": "AI SQL functions",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Cortex Search",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Cortex Analyst",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Snowflake ML",
+              "note": null,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "weight": 31
+    },
+    {
+      "id": "2.0",
+      "name": "Account Management and Data Governance",
+      "objectives": [
+        {
+          "id": "2.1",
+          "name": "Explain Snowflake security model and principles",
+          "items": [
+            {
+              "name": "Role-Based Access Control (RBAC)",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Securable object hierarchy",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Discretionary access control (DAC)",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Network Policies",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Authentication",
+              "note": null,
+              "children": [
+                {
+                  "name": "Multi-Factor Authentication (MFA)",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Federated Authentication",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Single Sign-on (SSO)",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "OAuth",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Key-pair authentication",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "System-defined roles",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Functional roles",
+              "note": null,
+              "children": [
+                {
+                  "name": "Account roles",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Database roles",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Custom roles",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Secondary roles",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Account identifiers",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Logging and tracing",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "name": "Define data governance features and how they are used",
+          "items": [
+            {
+              "name": "Data masking",
+              "note": null,
+              "children": [
+                {
+                  "name": "Row-level security",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Column-level security",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Object tagging",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Privacy policies",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Trust Center",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Encryption key management",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Alerts",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Notifications",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Data replication and failover",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Data lineage",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "name": "Explain monitoring and cost management",
+          "items": [
+            {
+              "name": "Resource Monitors",
+              "note": null,
+              "children": [
+                {
+                  "name": "Cost and warehouse monitoring",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Calculating virtual warehouse credit usage",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "ACCOUNT_USAGE schema",
+              "note": null,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "weight": 20
+    },
+    {
+      "id": "3.0",
+      "name": "Data Loading, Unloading, and Connectivity",
+      "objectives": [
+        {
+          "id": "3.1",
+          "name": "Perform data loading and unloading",
+          "items": [
+            {
+              "name": "File formats",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Create and use stages",
+              "note": null,
+              "children": [
+                {
+                  "name": "Internal stages",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "External stages",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Server-side encryption",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Directory tables",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "COPY INTO command",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Error handling options",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "name": "Perform automated data ingestion",
+          "items": [
+            {
+              "name": "Snowpipe",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Snowpipe streaming",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Streams",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Tasks",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Dynamic tables",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Openflow",
+              "note": "Feature will not be tested until it's globally GA",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "name": "Identify the different Snowflake Connectors and integrations",
+          "items": [
+            {
+              "name": "Snowflake drivers",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Snowflake connectors",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Storage integration",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "API integration",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Git integration",
+              "note": null,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "weight": 18
+    },
+    {
+      "id": "4.0",
+      "name": "Performance Optimization, Querying, and Transformation",
+      "objectives": [
+        {
+          "id": "4.1",
+          "name": "Evaluate query performance",
+          "items": [
+            {
+              "name": "Query Performance Tuning",
+              "note": null,
+              "children": [
+                {
+                  "name": "Query Profile/Query insights",
+                  "note": null,
+                  "children": [
+                    {
+                      "name": "Bytes spilled to storage",
+                      "note": null,
+                      "children": []
+                    },
+                    {
+                      "name": "Inefficient pruning",
+                      "note": null,
+                      "children": []
+                    },
+                    {
+                      "name": "Exploding joins",
+                      "note": null,
+                      "children": []
+                    },
+                    {
+                      "name": "Queuing",
+                      "note": null,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "SNOWFLAKE.ACCOUNT_USAGE views (Snowflake database views)",
+              "note": null,
+              "children": [
+                {
+                  "name": "Query attribution",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Query history",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Workload management best practices",
+              "note": null,
+              "children": [
+                {
+                  "name": "Grouping similar workloads",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "name": "Optimize query performance",
+          "items": [
+            {
+              "name": "Query acceleration service",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Search optimization service",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Clustering keys",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Materialized views",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "name": "Use Snowflake caching",
+          "items": [
+            {
+              "name": "Query result cache",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Metadata cache",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Warehouse cache",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "name": "Perform data transformation techniques",
+          "items": [
+            {
+              "name": "Using data",
+              "note": null,
+              "children": [
+                {
+                  "name": "Structured",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Semi-structured",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Unstructured",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Aggregate functions",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Applying SQL for query optimization",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Window functions",
+              "note": null,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "weight": 21
+    },
+    {
+      "id": "5.0",
+      "name": "Data Collaboration",
+      "objectives": [
+        {
+          "id": "5.1",
+          "name": "Explain data collaboration and protection",
+          "items": [
+            {
+              "name": "Data replication and failover",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Secure data sharing features",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Cloning",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Time Travel",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Fail-safe",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "name": "Explain Snowflake's data sharing capabilities",
+          "items": [
+            {
+              "name": "Accounts",
+              "note": null,
+              "children": [
+                {
+                  "name": "Provider",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Consumer",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Reader accounts",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Secure Data Sharing",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Sharing and resharing",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Direct shares",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Data clean rooms",
+              "note": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "name": "Share data using the Snowflake Marketplace and listings",
+          "items": [
+            {
+              "name": "Snowflake Marketplace",
+              "note": null,
+              "children": []
+            },
+            {
+              "name": "Listings",
+              "note": null,
+              "children": [
+                {
+                  "name": "Private",
+                  "note": null,
+                  "children": []
+                },
+                {
+                  "name": "Public",
+                  "note": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Native Apps",
+              "note": null,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "weight": 10
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "1.1-01",
+      "domain_id": "1.0",
+      "objective_id": "1.1",
+      "path": "Cloud Services layer",
+      "name": "Cloud Services layer",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.1-02",
+      "domain_id": "1.0",
+      "objective_id": "1.1",
+      "path": "Compute layer",
+      "name": "Compute layer",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.1-03",
+      "domain_id": "1.0",
+      "objective_id": "1.1",
+      "path": "Database Storage layer",
+      "name": "Database Storage layer",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.1-04",
+      "domain_id": "1.0",
+      "objective_id": "1.1",
+      "path": "Compare and contrast the different Snowflake editions",
+      "name": "Compare and contrast the different Snowflake editions",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.2-01",
+      "domain_id": "1.0",
+      "objective_id": "1.2",
+      "path": "Snowsight",
+      "name": "Snowsight",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.2-02",
+      "domain_id": "1.0",
+      "objective_id": "1.2",
+      "path": "Snowflake CLI",
+      "name": "Snowflake CLI",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.2-03",
+      "domain_id": "1.0",
+      "objective_id": "1.2",
+      "path": "IDE integrations (e.g., Visual Studio Code)",
+      "name": "IDE integrations (e.g., Visual Studio Code)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-01",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Organization and account objects",
+      "name": "Organization and account objects",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-02",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Stages",
+      "name": "Stages",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-03",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Schemas",
+      "name": "Schemas",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-04",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Tables",
+      "name": "Tables",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-05",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Views",
+      "name": "Views",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-06",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > User-Defined Functions (UDFs)",
+      "name": "User-Defined Functions (UDFs)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-07",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > File formats",
+      "name": "File formats",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-08",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Stored procedures",
+      "name": "Stored procedures",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-09",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Pipes",
+      "name": "Pipes",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-10",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Shares",
+      "name": "Shares",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-11",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Sequences",
+      "name": "Sequences",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-12",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > ML models",
+      "name": "ML models",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-13",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Database objects > Applications",
+      "name": "Applications",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-14",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Session and context variables > Parameter hierarchy",
+      "name": "Parameter hierarchy",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.3-15",
+      "domain_id": "1.0",
+      "objective_id": "1.3",
+      "path": "Session and context variables > Parameter precedence",
+      "name": "Parameter precedence",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-01",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Types > Snowpark Optimized",
+      "name": "Snowpark Optimized",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-02",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Types > Standard (Gen 1 and Gen 2)",
+      "name": "Standard (Gen 1 and Gen 2)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-03",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Types > Default warehouse for Notebooks",
+      "name": "Default warehouse for Notebooks",
+      "excluded": true,
+      "note": "Feature will not be tested until it's globally GA"
+    },
+    {
+      "topic_id": "1.4-04",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Scaling policies",
+      "name": "Scaling policies",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-05",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Warehouse type and configurations based on use cases > Ad-hoc queries",
+      "name": "Ad-hoc queries",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-06",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Warehouse type and configurations based on use cases > Data loading",
+      "name": "Data loading",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-07",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Warehouse type and configurations based on use cases > BI and reporting",
+      "name": "BI and reporting",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-08",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Best practices > Sizing (up, down)",
+      "name": "Sizing (up, down)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-09",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Best practices > Scaling (in, out)",
+      "name": "Scaling (in, out)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-10",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Best practices > Auto-Suspend",
+      "name": "Auto-Suspend",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-11",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Best practices > Workloads > Different teams",
+      "name": "Different teams",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-12",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Best practices > Workloads > High concurrency",
+      "name": "High concurrency",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.4-13",
+      "domain_id": "1.0",
+      "objective_id": "1.4",
+      "path": "Best practices > Workloads > Complex queries",
+      "name": "Complex queries",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-01",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Micro-partitions",
+      "name": "Micro-partitions",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-02",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Data clustering",
+      "name": "Data clustering",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-03",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Table types > Permanent",
+      "name": "Permanent",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-04",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Table types > Temporary",
+      "name": "Temporary",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-05",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Table types > Transient",
+      "name": "Transient",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-06",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Table types > Apache Iceberg",
+      "name": "Apache Iceberg",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-07",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Table types > External",
+      "name": "External",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-08",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Table types > Dynamic",
+      "name": "Dynamic",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-09",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Views types > Standard",
+      "name": "Standard",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-10",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Views types > Materialized",
+      "name": "Materialized",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.5-11",
+      "domain_id": "1.0",
+      "objective_id": "1.5",
+      "path": "Views types > Secure",
+      "name": "Secure",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.6-01",
+      "domain_id": "1.0",
+      "objective_id": "1.6",
+      "path": "Snowflake Notebooks",
+      "name": "Snowflake Notebooks",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.6-02",
+      "domain_id": "1.0",
+      "objective_id": "1.6",
+      "path": "Streamlit in Snowflake",
+      "name": "Streamlit in Snowflake",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.6-03",
+      "domain_id": "1.0",
+      "objective_id": "1.6",
+      "path": "Snowpark",
+      "name": "Snowpark",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.6-04",
+      "domain_id": "1.0",
+      "objective_id": "1.6",
+      "path": "Snowflake Cortex > AI SQL functions",
+      "name": "AI SQL functions",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.6-05",
+      "domain_id": "1.0",
+      "objective_id": "1.6",
+      "path": "Snowflake Cortex > Cortex Search",
+      "name": "Cortex Search",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.6-06",
+      "domain_id": "1.0",
+      "objective_id": "1.6",
+      "path": "Snowflake Cortex > Cortex Analyst",
+      "name": "Cortex Analyst",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "1.6-07",
+      "domain_id": "1.0",
+      "objective_id": "1.6",
+      "path": "Snowflake ML",
+      "name": "Snowflake ML",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-01",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Role-Based Access Control (RBAC)",
+      "name": "Role-Based Access Control (RBAC)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-02",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Securable object hierarchy",
+      "name": "Securable object hierarchy",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-03",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Discretionary access control (DAC)",
+      "name": "Discretionary access control (DAC)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-04",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Network Policies",
+      "name": "Network Policies",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-05",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Authentication > Multi-Factor Authentication (MFA)",
+      "name": "Multi-Factor Authentication (MFA)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-06",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Authentication > Federated Authentication",
+      "name": "Federated Authentication",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-07",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Authentication > Single Sign-on (SSO)",
+      "name": "Single Sign-on (SSO)",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-08",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Authentication > OAuth",
+      "name": "OAuth",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-09",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Authentication > Key-pair authentication",
+      "name": "Key-pair authentication",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-10",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "System-defined roles",
+      "name": "System-defined roles",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-11",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Functional roles > Account roles",
+      "name": "Account roles",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-12",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Functional roles > Database roles",
+      "name": "Database roles",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-13",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Functional roles > Custom roles",
+      "name": "Custom roles",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-14",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Secondary roles",
+      "name": "Secondary roles",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-15",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Account identifiers",
+      "name": "Account identifiers",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.1-16",
+      "domain_id": "2.0",
+      "objective_id": "2.1",
+      "path": "Logging and tracing",
+      "name": "Logging and tracing",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-01",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Data masking > Row-level security",
+      "name": "Row-level security",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-02",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Data masking > Column-level security",
+      "name": "Column-level security",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-03",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Object tagging",
+      "name": "Object tagging",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-04",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Privacy policies",
+      "name": "Privacy policies",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-05",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Trust Center",
+      "name": "Trust Center",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-06",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Encryption key management",
+      "name": "Encryption key management",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-07",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Alerts",
+      "name": "Alerts",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-08",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Notifications",
+      "name": "Notifications",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-09",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Data replication and failover",
+      "name": "Data replication and failover",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.2-10",
+      "domain_id": "2.0",
+      "objective_id": "2.2",
+      "path": "Data lineage",
+      "name": "Data lineage",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.3-01",
+      "domain_id": "2.0",
+      "objective_id": "2.3",
+      "path": "Resource Monitors > Cost and warehouse monitoring",
+      "name": "Cost and warehouse monitoring",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.3-02",
+      "domain_id": "2.0",
+      "objective_id": "2.3",
+      "path": "Calculating virtual warehouse credit usage",
+      "name": "Calculating virtual warehouse credit usage",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "2.3-03",
+      "domain_id": "2.0",
+      "objective_id": "2.3",
+      "path": "ACCOUNT_USAGE schema",
+      "name": "ACCOUNT_USAGE schema",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.1-01",
+      "domain_id": "3.0",
+      "objective_id": "3.1",
+      "path": "File formats",
+      "name": "File formats",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.1-02",
+      "domain_id": "3.0",
+      "objective_id": "3.1",
+      "path": "Create and use stages > Internal stages",
+      "name": "Internal stages",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.1-03",
+      "domain_id": "3.0",
+      "objective_id": "3.1",
+      "path": "Create and use stages > External stages",
+      "name": "External stages",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.1-04",
+      "domain_id": "3.0",
+      "objective_id": "3.1",
+      "path": "Create and use stages > Server-side encryption",
+      "name": "Server-side encryption",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.1-05",
+      "domain_id": "3.0",
+      "objective_id": "3.1",
+      "path": "Create and use stages > Directory tables",
+      "name": "Directory tables",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.1-06",
+      "domain_id": "3.0",
+      "objective_id": "3.1",
+      "path": "COPY INTO command",
+      "name": "COPY INTO command",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.1-07",
+      "domain_id": "3.0",
+      "objective_id": "3.1",
+      "path": "Error handling options",
+      "name": "Error handling options",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.2-01",
+      "domain_id": "3.0",
+      "objective_id": "3.2",
+      "path": "Snowpipe",
+      "name": "Snowpipe",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.2-02",
+      "domain_id": "3.0",
+      "objective_id": "3.2",
+      "path": "Snowpipe streaming",
+      "name": "Snowpipe streaming",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.2-03",
+      "domain_id": "3.0",
+      "objective_id": "3.2",
+      "path": "Streams",
+      "name": "Streams",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.2-04",
+      "domain_id": "3.0",
+      "objective_id": "3.2",
+      "path": "Tasks",
+      "name": "Tasks",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.2-05",
+      "domain_id": "3.0",
+      "objective_id": "3.2",
+      "path": "Dynamic tables",
+      "name": "Dynamic tables",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.2-06",
+      "domain_id": "3.0",
+      "objective_id": "3.2",
+      "path": "Openflow",
+      "name": "Openflow",
+      "excluded": true,
+      "note": "Feature will not be tested until it's globally GA"
+    },
+    {
+      "topic_id": "3.3-01",
+      "domain_id": "3.0",
+      "objective_id": "3.3",
+      "path": "Snowflake drivers",
+      "name": "Snowflake drivers",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.3-02",
+      "domain_id": "3.0",
+      "objective_id": "3.3",
+      "path": "Snowflake connectors",
+      "name": "Snowflake connectors",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.3-03",
+      "domain_id": "3.0",
+      "objective_id": "3.3",
+      "path": "Storage integration",
+      "name": "Storage integration",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.3-04",
+      "domain_id": "3.0",
+      "objective_id": "3.3",
+      "path": "API integration",
+      "name": "API integration",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "3.3-05",
+      "domain_id": "3.0",
+      "objective_id": "3.3",
+      "path": "Git integration",
+      "name": "Git integration",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.1-01",
+      "domain_id": "4.0",
+      "objective_id": "4.1",
+      "path": "Query Performance Tuning > Query Profile/Query insights > Bytes spilled to storage",
+      "name": "Bytes spilled to storage",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.1-02",
+      "domain_id": "4.0",
+      "objective_id": "4.1",
+      "path": "Query Performance Tuning > Query Profile/Query insights > Inefficient pruning",
+      "name": "Inefficient pruning",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.1-03",
+      "domain_id": "4.0",
+      "objective_id": "4.1",
+      "path": "Query Performance Tuning > Query Profile/Query insights > Exploding joins",
+      "name": "Exploding joins",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.1-04",
+      "domain_id": "4.0",
+      "objective_id": "4.1",
+      "path": "Query Performance Tuning > Query Profile/Query insights > Queuing",
+      "name": "Queuing",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.1-05",
+      "domain_id": "4.0",
+      "objective_id": "4.1",
+      "path": "SNOWFLAKE.ACCOUNT_USAGE views (Snowflake database views) > Query attribution",
+      "name": "Query attribution",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.1-06",
+      "domain_id": "4.0",
+      "objective_id": "4.1",
+      "path": "SNOWFLAKE.ACCOUNT_USAGE views (Snowflake database views) > Query history",
+      "name": "Query history",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.1-07",
+      "domain_id": "4.0",
+      "objective_id": "4.1",
+      "path": "Workload management best practices > Grouping similar workloads",
+      "name": "Grouping similar workloads",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.2-01",
+      "domain_id": "4.0",
+      "objective_id": "4.2",
+      "path": "Query acceleration service",
+      "name": "Query acceleration service",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.2-02",
+      "domain_id": "4.0",
+      "objective_id": "4.2",
+      "path": "Search optimization service",
+      "name": "Search optimization service",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.2-03",
+      "domain_id": "4.0",
+      "objective_id": "4.2",
+      "path": "Clustering keys",
+      "name": "Clustering keys",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.2-04",
+      "domain_id": "4.0",
+      "objective_id": "4.2",
+      "path": "Materialized views",
+      "name": "Materialized views",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.3-01",
+      "domain_id": "4.0",
+      "objective_id": "4.3",
+      "path": "Query result cache",
+      "name": "Query result cache",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.3-02",
+      "domain_id": "4.0",
+      "objective_id": "4.3",
+      "path": "Metadata cache",
+      "name": "Metadata cache",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.3-03",
+      "domain_id": "4.0",
+      "objective_id": "4.3",
+      "path": "Warehouse cache",
+      "name": "Warehouse cache",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.4-01",
+      "domain_id": "4.0",
+      "objective_id": "4.4",
+      "path": "Using data > Structured",
+      "name": "Structured",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.4-02",
+      "domain_id": "4.0",
+      "objective_id": "4.4",
+      "path": "Using data > Semi-structured",
+      "name": "Semi-structured",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.4-03",
+      "domain_id": "4.0",
+      "objective_id": "4.4",
+      "path": "Using data > Unstructured",
+      "name": "Unstructured",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.4-04",
+      "domain_id": "4.0",
+      "objective_id": "4.4",
+      "path": "Aggregate functions",
+      "name": "Aggregate functions",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.4-05",
+      "domain_id": "4.0",
+      "objective_id": "4.4",
+      "path": "Applying SQL for query optimization",
+      "name": "Applying SQL for query optimization",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "4.4-06",
+      "domain_id": "4.0",
+      "objective_id": "4.4",
+      "path": "Window functions",
+      "name": "Window functions",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.1-01",
+      "domain_id": "5.0",
+      "objective_id": "5.1",
+      "path": "Data replication and failover",
+      "name": "Data replication and failover",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.1-02",
+      "domain_id": "5.0",
+      "objective_id": "5.1",
+      "path": "Secure data sharing features",
+      "name": "Secure data sharing features",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.1-03",
+      "domain_id": "5.0",
+      "objective_id": "5.1",
+      "path": "Cloning",
+      "name": "Cloning",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.1-04",
+      "domain_id": "5.0",
+      "objective_id": "5.1",
+      "path": "Time Travel",
+      "name": "Time Travel",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.1-05",
+      "domain_id": "5.0",
+      "objective_id": "5.1",
+      "path": "Fail-safe",
+      "name": "Fail-safe",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.2-01",
+      "domain_id": "5.0",
+      "objective_id": "5.2",
+      "path": "Accounts > Provider",
+      "name": "Provider",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.2-02",
+      "domain_id": "5.0",
+      "objective_id": "5.2",
+      "path": "Accounts > Consumer",
+      "name": "Consumer",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.2-03",
+      "domain_id": "5.0",
+      "objective_id": "5.2",
+      "path": "Accounts > Reader accounts",
+      "name": "Reader accounts",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.2-04",
+      "domain_id": "5.0",
+      "objective_id": "5.2",
+      "path": "Secure Data Sharing",
+      "name": "Secure Data Sharing",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.2-05",
+      "domain_id": "5.0",
+      "objective_id": "5.2",
+      "path": "Sharing and resharing",
+      "name": "Sharing and resharing",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.2-06",
+      "domain_id": "5.0",
+      "objective_id": "5.2",
+      "path": "Direct shares",
+      "name": "Direct shares",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.2-07",
+      "domain_id": "5.0",
+      "objective_id": "5.2",
+      "path": "Data clean rooms",
+      "name": "Data clean rooms",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.3-01",
+      "domain_id": "5.0",
+      "objective_id": "5.3",
+      "path": "Snowflake Marketplace",
+      "name": "Snowflake Marketplace",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.3-02",
+      "domain_id": "5.0",
+      "objective_id": "5.3",
+      "path": "Listings > Private",
+      "name": "Private",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.3-03",
+      "domain_id": "5.0",
+      "objective_id": "5.3",
+      "path": "Listings > Public",
+      "name": "Public",
+      "excluded": false,
+      "note": null
+    },
+    {
+      "topic_id": "5.3-04",
+      "domain_id": "5.0",
+      "objective_id": "5.3",
+      "path": "Native Apps",
+      "name": "Native Apps",
+      "excluded": false,
+      "note": null
+    }
+  ],
+  "sample_questions": [
+    {
+      "number": 1,
+      "stem": "A Snowflake Practitioner creates a stored procedure that queries a restricted sales table. The SALES_ANALYST role is granted EXECUTE on the procedure but does not hold SELECT on the underlying table. When analysts run the procedure, it succeeds because the default execution context uses the procedure owner's privileges. A new security requirement states that the procedure should fail for any caller who does not hold SELECT on the underlying table directly.\n\nWhich change should the Practitioner make?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Grant SELECT on the sales table to the SALES_ANALYST role so direct table access is aligned with procedure access.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Re-create the stored procedure with EXECUTE AS CALLER so it runs using the calling role's privileges.",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Grant OWNERSHIP on the procedure to the SALES_ANALYST role to transfer control over execution rights.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Replace the table reference in the procedure with a secure view to restrict what each caller can retrieve.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "stem": "A Snowflake Practitioner clones a schema that contains a table and a stream with several thousand unconsumed change records. After the clone is created, the Practitioner queries the stream in the cloned schema and finds it returns no records.\n\nWhat explains this behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Streams are not included when cloning a schema and must be recreated manually in the cloned schema.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The cloned stream retains the same offset as the original stream, so records will appear after the original stream is next consumed.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A cloned stream is initialized at the point of cloning and does not carry over pending change records from the original.",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Cloning a schema copies the stream structure but not its internal state; records become visible only after the cloned table receives a new DML operation.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "stem": "A multi-cluster warehouse handles dashboard queries for several hundred analysts. During peak hours, some queries wait a few seconds before executing. The team finds this acceptable. The team's priority is keeping the number of active clusters as low as possible to control costs.\n\nWhich scaling policy should the Practitioner configure on this virtual warehouse?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Standard because starts a new cluster as soon as any query is queued, regardless of current cluster load.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Economy because waits until existing clusters are fully loaded before starting an additional cluster.",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Standard because Economy mode adds latency to every queued query, which would cause dashboard timeouts for the analysts.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Economy because prevents the warehouse from starting clusters beyond MIN_CLUSTER_COUNT during periods of low activity.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "stem": "A Snowflake Practitioner runs a nightly pipeline that loads fresh data into a staging table. Before each load, all existing rows must be removed. The Practitioner currently uses DELETE FROM staging_table, but as the table has grown this step now takes several minutes. The table has DATA_RETENTION_TIME_IN_DAYS = 0 and Time Travel is not needed.\n\nWhich change reduces the time the cleanup step takes?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Replace the DELETE with TRUNCATE TABLE to remove all rows in a single metadata operation.",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Replace the DELETE with DROP TABLE followed by CREATE TABLE to reset the table to an empty state.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add a clustering key on the table's primary key column to help the DELETE locate and remove rows faster.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Rewrite the DELETE as batched deletions using a WHERE clause on a date column to reduce transaction size.",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "stem": "A Snowflake Practitioner runs a nightly COPY INTO job loading CSV files from a named internal stage. A storage audit reveals the stage has accumulated six months of already-loaded files because the pipeline never removes them. The Practitioner needs to add a single option to the existing COPY INTO command that prevents loaded files from accumulating, without changing the pipeline's error handling behavior and without causing already-loaded files to be reloaded.\n\nWhich option should the Practitioner add?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AUTO_INGEST = TRUE",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "ON_ERROR = SKIP_FILE",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "FORCE = TRUE",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "PURGE = TRUE",
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

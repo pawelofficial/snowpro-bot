@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# snowpro-bot pipeline state (scraped docs + work files are regenerable)
+data/snowpro.db
+data/snowpro.db-*
+data/cache/
+work/
