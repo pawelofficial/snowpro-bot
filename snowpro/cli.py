@@ -75,6 +75,7 @@ def main(argv: list[str] | None = None) -> None:
     ex.add_argument("--out")
     ex.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
     ex.add_argument("--verified-only", action="store_true")
+    ex.add_argument("--all", action="store_true", help="include questions that failed verification")
 
     a = p.parse_args(argv)
 
@@ -124,7 +125,7 @@ def main(argv: list[str] | None = None) -> None:
         report.show(a.n, a.id, a.topic, a.hide)
     elif a.cmd == "export":
         from snowpro import report
-        report.export(a.out, a.format, a.verified_only)
+        report.export(a.out, a.format, a.verified_only, a.all)
 
 
 if __name__ == "__main__":

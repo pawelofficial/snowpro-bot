@@ -117,8 +117,15 @@ def show(n: int = 1, question_id: int | None = None, topic: str | None = None, h
         print("\n" + "-" * 100 + "\n")
 
 
-def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = False) -> Path:
-    where = "AND q.verify_status = 'pass'" if verified_only else "AND COALESCE(q.verify_status, '') != 'fail'"
+def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = False,
+           include_failed: bool = False) -> Path:
+    """Accepted questions; verify failures are left out unless include_failed."""
+    if verified_only:
+        where = "AND q.verify_status = 'pass'"
+    elif include_failed:
+        where = ""
+    else:
+        where = "AND COALESCE(q.verify_status, '') != 'fail'"
     with db.connect() as conn:
         qs = _load_questions(conn, where)
     records = []
@@ -140,6 +147,8 @@ def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = Fal
             "doc_url": q["source_url"],
             "evidence_quote": q["evidence_quote"],
             "verified": q["verify_status"] == "pass",
+            "verify_status": q["verify_status"] or "unverified",
+            "verify_comment": (json.loads(q["verify_notes"]).get("comment", "") if q["verify_notes"] else ""),
         })
     path = Path(out) if out else config.DATA_DIR / f"questions.{fmt}"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -148,13 +157,19 @@ def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = Fal
             for r in records:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
     else:
-        with path.open("w", encoding="utf-8", newline="") as f:
+        letters = "ABCDEF"
+        with path.open("w", encoding="utf-8-sig", newline="") as f:  # BOM so Excel reads UTF-8
             w = csv.writer(f)
-            w.writerow(["id", "domain", "objective", "topic", "type", "difficulty", "question",
-                        "options", "answer", "explanation", "doc_url", "verified"])
+            w.writerow(["id", "domain", "objective", "topic_id", "topic", "type", "difficulty", "question",
+                        *[f"option_{x}" for x in letters], "answer", "explanation",
+                        *[f"why_{x}" for x in letters], "doc_url", "evidence_quote",
+                        "verify_status", "verify_comment"])
             for r in records:
-                w.writerow([r["id"], r["domain"], r["objective"], r["topic"], r["type"], r["difficulty"],
-                            r["question"], "\n".join(f"{o['letter']}. {o['text']}" for o in r["options"]),
-                            ",".join(r["answer"]), r["explanation"], r["doc_url"], r["verified"]])
+                texts = {o["letter"]: o["text"] for o in r["options"]}
+                w.writerow([r["id"], r["domain"], r["objective"], r["topic_id"], r["topic"], r["type"],
+                            r["difficulty"], r["question"], *[texts.get(x, "") for x in letters],
+                            ",".join(r["answer"]), r["explanation"],
+                            *[r["option_rationales"].get(x, "") for x in letters], r["doc_url"],
+                            r["evidence_quote"], r["verify_status"], r["verify_comment"]])
     print(f"Exported {len(records)} questions to {path}")
     return path

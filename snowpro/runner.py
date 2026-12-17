@@ -22,7 +22,7 @@ from snowpro.ingest import describe, ingest_job
 from snowpro.jobs import SCHEMAS, answer_path, pending_jobs, rules_text, write_packet, write_rules_files
 
 LIMIT_RE = re.compile(r"usage limit|rate.?limit|limit reached|reached your|quota|credit balance|"
-                      r"\b429\b|out of (extra )?usage", re.I)
+                      r"\b429\b|out of (extra )?usage|hit your .{0,20}limit|limit · resets", re.I)
 
 
 @dataclass
