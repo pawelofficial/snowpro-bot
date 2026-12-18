@@ -47,6 +47,20 @@ uv run snowpro export
 
 Each job is one `claude -p` call: rules plus packet go on stdin, `--json-schema` enforces the answer shape, there are no tools, and nothing is saved as a session. Jobs for the same topic run one after another, so later packets see the questions earlier ones produced. Useful flags: `--limit N`, `--model opus|sonnet|...`, `--effort high`, `--retry-failed`. A usage limit stops the run cleanly; the remaining jobs stay pending, so run it again later. `snowpro requeue` resets failed jobs; `snowpro unplan` deletes queued jobs nobody has worked on yet, if you want to re-plan with other settings.
 
+## Studying: `study.html`
+
+`uv run snowpro study` writes `data/questions.json` and `study.html`, a single file with the questions embedded. Open it in any browser by double-click: no server, no internet needed (except for the docs links).
+
+- **New batch:** pick domains, filter by unattempted / missed last time / ever missed / saved, type and difficulty, how many questions, and the mode (practice shows the answer, every option's rationale, the explanation and the docs link after each question; test mode shows them at the end).
+- **Exam simulation:** questions from every domain in proportion to its exam weight, with a countdown, mark-for-review and a question grid (default 100 questions in 115 minutes; both adjustable).
+- **After each batch:** score per domain, review of every question, "Retry missed", and a CSV of the batch.
+- **Stats and History:** coverage and accuracy per domain, weakest topics, every past batch with review and retry.
+- **Progress** is saved in the browser automatically. To move to another machine, use Data → Download results (CSV), then Import results there (merging; nothing is counted twice).
+
+Keys: `A`-`F` or `1`-`6` pick, `Enter` checks / continues; in test mode `←` `→` move and `M` marks.
+
+Rebuild after generating or verifying more questions; progress carries over because question ids are stable.
+
 ## Quality gates (`snowpro/ingest.py`)
 
 - **Shape.** Single choice has 4 options and 1 correct. Multiple select has 5-6 options and 2-3 correct; the stem gets "(Select TWO.)" or "(Select THREE.)" appended. Duplicate options, "all/none of the above" and references to option letters are rejected.

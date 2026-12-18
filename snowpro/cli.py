@@ -71,6 +71,8 @@ def main(argv: list[str] | None = None) -> None:
     sh.add_argument("--topic")
     sh.add_argument("--hide", action="store_true", help="don't reveal answers (quiz yourself)")
 
+    sub.add_parser("study", help="build study.html (single-file practice app) and data/questions.json")
+
     ex = sub.add_parser("export", help="write accepted questions to JSONL/CSV (excludes verify failures)")
     ex.add_argument("--out")
     ex.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
@@ -123,6 +125,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "show":
         from snowpro import report
         report.show(a.n, a.id, a.topic, a.hide)
+    elif a.cmd == "study":
+        from snowpro import study
+        study.build()
     elif a.cmd == "export":
         from snowpro import report
         report.export(a.out, a.format, a.verified_only, a.all)

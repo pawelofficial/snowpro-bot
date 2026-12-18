@@ -117,9 +117,8 @@ def show(n: int = 1, question_id: int | None = None, topic: str | None = None, h
         print("\n" + "-" * 100 + "\n")
 
 
-def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = False,
-           include_failed: bool = False) -> Path:
-    """Accepted questions; verify failures are left out unless include_failed."""
+def question_records(verified_only: bool = False, include_failed: bool = False) -> list[dict]:
+    """Accepted questions as export records; verify failures are left out unless include_failed."""
     if verified_only:
         where = "AND q.verify_status = 'pass'"
     elif include_failed:
@@ -150,6 +149,13 @@ def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = Fal
             "verify_status": q["verify_status"] or "unverified",
             "verify_comment": (json.loads(q["verify_notes"]).get("comment", "") if q["verify_notes"] else ""),
         })
+    return records
+
+
+def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = False,
+           include_failed: bool = False) -> Path:
+    """Accepted questions; verify failures are left out unless include_failed."""
+    records = question_records(verified_only, include_failed)
     path = Path(out) if out else config.DATA_DIR / f"questions.{fmt}"
     path.parent.mkdir(parents=True, exist_ok=True)
     if fmt == "jsonl":
