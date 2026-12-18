@@ -71,11 +71,7 @@ def main(argv: list[str] | None = None) -> None:
     sh.add_argument("--topic")
     sh.add_argument("--hide", action="store_true", help="don't reveal answers (quiz yourself)")
 
-    sub.add_parser("study", help="build study.html (single-file practice app) and data/questions.json")
-
-    ex = sub.add_parser("export", help="write accepted questions to JSONL/CSV (excludes verify failures)")
-    ex.add_argument("--out")
-    ex.add_argument("--format", choices=["jsonl", "csv"], default="jsonl")
+    ex = sub.add_parser("export", help="write data/questions.json (for study.html) and data/questions.csv (excludes verify failures)")
     ex.add_argument("--verified-only", action="store_true")
     ex.add_argument("--all", action="store_true", help="include questions that failed verification")
 
@@ -125,12 +121,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "show":
         from snowpro import report
         report.show(a.n, a.id, a.topic, a.hide)
-    elif a.cmd == "study":
-        from snowpro import study
-        study.build()
     elif a.cmd == "export":
         from snowpro import report
-        report.export(a.out, a.format, a.verified_only, a.all)
+        report.export(a.verified_only, a.all)
 
 
 if __name__ == "__main__":

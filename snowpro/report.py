@@ -2,9 +2,10 @@
 
 import csv
 import json
+from datetime import datetime, timezone
+from collections import Counter
 import random
 import textwrap
-from pathlib import Path
 
 from snowpro import config, db
 
@@ -152,30 +153,37 @@ def question_records(verified_only: bool = False, include_failed: bool = False) 
     return records
 
 
-def export(out: str | None = None, fmt: str = "jsonl", verified_only: bool = False,
-           include_failed: bool = False) -> Path:
-    """Accepted questions; verify failures are left out unless include_failed."""
+def export(verified_only: bool = False, include_failed: bool = False) -> None:
+    """Write data/questions.json (read by study.html and later the bot) and data/questions.csv.
+
+    Accepted questions; verify failures are left out unless include_failed."""
     records = question_records(verified_only, include_failed)
-    path = Path(out) if out else config.DATA_DIR / f"questions.{fmt}"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if fmt == "jsonl":
-        with path.open("w", encoding="utf-8", newline="\n") as f:
-            for r in records:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    else:
-        letters = "ABCDEF"
-        with path.open("w", encoding="utf-8-sig", newline="") as f:  # BOM so Excel reads UTF-8
-            w = csv.writer(f)
-            w.writerow(["id", "domain", "objective", "topic_id", "topic", "type", "difficulty", "question",
-                        *[f"option_{x}" for x in letters], "answer", "explanation",
-                        *[f"why_{x}" for x in letters], "doc_url", "evidence_quote",
-                        "verify_status", "verify_comment"])
-            for r in records:
-                texts = {o["letter"]: o["text"] for o in r["options"]}
-                w.writerow([r["id"], r["domain"], r["objective"], r["topic_id"], r["topic"], r["type"],
-                            r["difficulty"], r["question"], *[texts.get(x, "") for x in letters],
-                            ",".join(r["answer"]), r["explanation"],
-                            *[r["option_rationales"].get(x, "") for x in letters], r["doc_url"],
-                            r["evidence_quote"], r["verify_status"], r["verify_comment"]])
-    print(f"Exported {len(records)} questions to {path}")
-    return path
+    for r in records:
+        r["domain_id"] = r["domain"].split(" ", 1)[0]
+    counts = Counter(r["domain_id"] for r in records)
+    with db.connect() as conn:
+        domains = [{"id": d["domain_id"], "name": d["domain_name"], "weight": d["weight"], "count": counts[d["domain_id"]]}
+                   for d in conn.execute("""SELECT domain_id, domain_name, MAX(domain_weight) AS weight FROM topics
+                                            GROUP BY domain_id ORDER BY domain_id""")]
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    json_path = config.DATA_DIR / "questions.json"
+    payload = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "domains": domains, "questions": records}
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+
+    csv_path = config.DATA_DIR / "questions.csv"
+    letters = "ABCDEF"
+    with csv_path.open("w", encoding="utf-8-sig", newline="") as f:  # BOM so Excel reads UTF-8
+        w = csv.writer(f)
+        w.writerow(["id", "domain", "objective", "topic_id", "topic", "type", "difficulty", "question",
+                    *[f"option_{x}" for x in letters], "answer", "explanation",
+                    *[f"why_{x}" for x in letters], "doc_url", "evidence_quote",
+                    "verify_status", "verify_comment"])
+        for r in records:
+            texts = {o["letter"]: o["text"] for o in r["options"]}
+            w.writerow([r["id"], r["domain"], r["objective"], r["topic_id"], r["topic"], r["type"],
+                        r["difficulty"], r["question"], *[texts.get(x, "") for x in letters],
+                        ",".join(r["answer"]), r["explanation"],
+                        *[r["option_rationales"].get(x, "") for x in letters], r["doc_url"],
+                        r["evidence_quote"], r["verify_status"], r["verify_comment"]])
+    verified = sum(r["verify_status"] == "pass" for r in records)
+    print(f"Exported {len(records)} questions ({verified} verified) to {json_path} and {csv_path}")

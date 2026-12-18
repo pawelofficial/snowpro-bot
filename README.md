@@ -25,7 +25,7 @@ No API key is needed. The LLM is Claude Code, either in a session (option A) or 
 | 3 | option A or B below | Claude writes questions from packets: topic, angle, existing questions, doc excerpt | `work/answers/*.json` |
 | 3 | `snowpro ingest` | Validates and stores the questions (option B ingests automatically) | `questions` table |
 | 4 | `snowpro plan-verify` + A/B | A second, blind pass re-solves each question with the same docs; mismatches and ambiguous ones are marked `fail`, unsupported-but-agreed ones `flag` | `verify_status` |
-| 4 | `snowpro export` | Writes accepted questions (excluding verify failures) for the bot | `data/questions.jsonl` |
+| 4 | `snowpro export` | Writes accepted questions (excluding verify failures) for `study.html` and the bot, plus a spreadsheet copy | `data/questions.json`, `data/questions.csv` |
 
 `snowpro stats` shows progress; `snowpro show -n 3` prints random questions (`--hide` to quiz yourself); `snowpro topics` lists coverage per topic.
 
@@ -49,17 +49,20 @@ Each job is one `claude -p` call: rules plus packet go on stdin, `--json-schema`
 
 ## Studying: `study.html`
 
-`uv run snowpro study` writes `data/questions.json` and `study.html`, a single file with the questions embedded. Open it in any browser by double-click: no server, no internet needed (except for the docs links).
+`study.html` is a static page that reads its questions from `data/questions.json`. `uv run snowpro export` refreshes that file (and `data/questions.csv`); the page itself never needs rebuilding. To share: send `study.html` and `data/questions.json`.
 
+How it finds the data:
+- **Served** (GitHub Pages, `python -m http.server` in the repo, VS Code Live Server): loads `data/questions.json`, or `questions.json` next to the page, automatically.
+- **Opened from disk** by double-click: browsers block a page from reading files beside it, so it asks you to choose `questions.json` once (button or drag and drop) and keeps a copy in the browser; next time it opens directly. After exporting new questions, use Data → Load another questions.json.
+
+What it does:
 - **New batch:** pick domains, filter by unattempted / missed last time / ever missed / saved, type and difficulty, how many questions, and the mode (practice shows the answer, every option's rationale, the explanation and the docs link after each question; test mode shows them at the end).
 - **Exam simulation:** questions from every domain in proportion to its exam weight, with a countdown, mark-for-review and a question grid (default 100 questions in 115 minutes; both adjustable).
 - **After each batch:** score per domain, review of every question, "Retry missed", and a CSV of the batch.
 - **Stats and History:** coverage and accuracy per domain, weakest topics, every past batch with review and retry.
-- **Progress** is saved in the browser automatically. To move to another machine, use Data → Download results (CSV), then Import results there (merging; nothing is counted twice).
+- **Progress** is saved in the browser automatically. To move to another machine, use Data → Download results (CSV), then Import results there (merging; nothing is counted twice). Question ids are stable, so progress survives a new export.
 
 Keys: `A`-`F` or `1`-`6` pick, `Enter` checks / continues; in test mode `←` `→` move and `M` marks.
-
-Rebuild after generating or verifying more questions; progress carries over because question ids are stable.
 
 ## Quality gates (`snowpro/ingest.py`)
 

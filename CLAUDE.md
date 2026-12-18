@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-SnowPro Core (COF-C03) study bot. This repo currently holds the question-generation pipeline (steps 1-4 in README.md); the Telegram bot comes later and will read `data/questions.jsonl` / the `questions` table.
+SnowPro Core (COF-C03) study bot. This repo currently holds the question-generation pipeline (steps 1-4 in README.md); the Telegram bot comes later and will read `data/questions.json` (written by `snowpro export`, also read by `study.html`).
 
 ## Environment
 
