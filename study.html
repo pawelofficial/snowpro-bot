@@ -460,7 +460,7 @@ function viewQuiz() {
       <div class="actions"><button data-act="end">End batch</button><span class="spacer"></span>
         ${done ? `<button class="primary" data-act="next">${last ? 'See results' : 'Next question'}</button>`
                : `<button data-act="skip" ${last ? 'disabled' : ''}>Skip</button>
-                  <button class="primary" data-act="submit" ${canSubmit(q, sel) ? '' : 'disabled'}>Check answer</button>`}</div></div>`;
+                  <button class="primary" data-act="submit" ${canSubmit(q, sel) ? '' : 'disabled'}>Submit</button>`}</div></div>`;
   }
   const grid = s.qids.map((id, k) => {
     const cls = [(s.answers[id] || []).length ? 'done' : '', s.marked[id] ? 'mark' : '', k === i ? 'cur' : ''].join(' ');
