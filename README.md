@@ -25,7 +25,7 @@ No API key is needed. The LLM is Claude Code, either in a session (option A) or 
 | 3 | option A or B below | Claude writes questions from packets: topic, angle, existing questions, doc excerpt | `work/answers/*.json` |
 | 3 | `snowpro ingest` | Validates and stores the questions (option B ingests automatically) | `questions` table |
 | 4 | `snowpro plan-verify` + A/B | A second, blind pass re-solves each question with the same docs; mismatches and ambiguous ones are marked `fail`, unsupported-but-agreed ones `flag` | `verify_status` |
-| 4 | `snowpro export` | Writes accepted questions (excluding verify failures) for `study.html` and the bot, plus a spreadsheet copy | `data/questions.js` (study.html), `data/questions.json`, `data/questions.csv` |
+| 4 | `snowpro export` | Writes accepted questions (excluding verify failures) for `study.html` and the bot, plus a spreadsheet copy | `data/questions.json`, `data/questions.csv` |
 
 `snowpro stats` shows progress; `snowpro show -n 3` prints random questions (`--hide` to quiz yourself); `snowpro topics` lists coverage per topic.
 
@@ -49,9 +49,13 @@ Each job is one `claude -p` call: rules plus packet go on stdin, `--json-schema`
 
 ## Studying: `study.html`
 
-`study.html` is a static page that reads its questions from `questions.js`, written by `uv run snowpro export` (together with `questions.json` for the bot and other tools, and `questions.csv` for spreadsheets). The page itself never needs rebuilding.
+`study.html` is one self-contained page (all code inside) that reads its questions from `questions.json` **in the same folder as the page**. `uv run snowpro export` writes `data/questions.json` (and `data/questions.csv`); the page never needs rebuilding.
 
-**To share: send `study.html` and `data/questions.js`, and keep them in the same folder.** Double-clicking `study.html` works; no server needed. The page looks for `questions.js` next to itself, then in a `data` folder beside it (the repo layout). A page opened from disk may load a script beside it but not read a JSON file, which is why the app's data file is `.js`: it is the same JSON with `window.SNOWPRO_DATA = ` in front. If neither is found, the page asks you to choose the file (`.js` or `.json`).
+**To share:** put `study.html` and `questions.json` in one folder.
+- Opened from a web server (GitHub Pages, `python -m http.server`): loads `questions.json` automatically.
+- Opened by double-click: browsers never let a page read a file from disk on its own, so it asks you to choose `questions.json` once; the questions are kept in that browser and it opens directly afterwards. After a new export, Data → Load a newer questions.json.
+
+In this repo the page also finds `data/questions.json`.
 
 What it does:
 - **New batch:** pick domains, filter by unattempted / missed last time / ever missed / saved, type and difficulty, how many questions, and the mode (practice shows the answer, every option's rationale, the explanation and the docs link after each question; test mode shows them at the end).

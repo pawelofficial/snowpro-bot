@@ -131,15 +131,14 @@ kbd { font: 12px ui-monospace, Consolas, monospace; border: 1px solid var(--line
 <main id="app"></main>
 <input type="file" id="csvfile" accept=".csv,text/csv" hidden>
 <div class="toast" id="toast"></div>
-<input type="file" id="datafile" accept=".js,.json" hidden>
+<input type="file" id="datafile" accept=".json,application/json" hidden>
 <script>
 'use strict';
 
 // ---------------------------------------------------------------- data + storage
-// The questions come from questions.js (written by `snowpro export`), next to this page or in data/.
-// A <script> loads even when the page is opened from disk; fetching questions.json needs a server.
-// Last resort: the user picks the file and a copy is kept in IndexedDB.
-const SCRIPT_URLS = ['questions.js', 'data/questions.js'];
+// The questions come from questions.json in the same folder as this page (written by `snowpro export`).
+// Served over http the page fetches it. Opened from disk, browsers forbid reading it, so the user
+// picks the file once and a copy is kept in this browser (IndexedDB).
 const DATA_URLS = ['questions.json', 'data/questions.json'];
 let DATA = null, DATA_SOURCE = '', QUESTIONS = [], QMAP = new Map(), DOMAINS = [], store = null;
 const KEY = {
@@ -195,17 +194,7 @@ function useData(d, source) {
   QMAP = new Map(QUESTIONS.map(q => [q.id, q])); DOMAINS = d.domains;
   initStore(); render();
 }
-function loadScript(src) {
-  return new Promise(res => {
-    const el = Object.assign(document.createElement('script'), { src });
-    el.onload = () => res(true); el.onerror = () => { el.remove(); res(false); };
-    document.head.appendChild(el);
-  });
-}
 async function boot() {
-  for (const src of SCRIPT_URLS) {
-    if (await loadScript(src) && validData(window.SNOWPRO_DATA)) { useData(window.SNOWPRO_DATA, src); return; }
-  }
   for (const url of DATA_URLS) {
     try {
       const r = await fetch(url, { cache: 'no-cache' });
@@ -217,20 +206,17 @@ async function boot() {
   showLoader();
 }
 function showLoader(msg) {
-  document.getElementById('app').innerHTML = `<div class="card"><h2>Load the questions</h2>
+  document.getElementById('app').innerHTML = `<div class="card"><h2>Choose questions.json</h2>
     ${msg ? `<p class="bad-t">${esc(msg)}</p>` : ''}
-    <p>No <code>questions.js</code> was found next to this page (or in a <code>data</code> folder beside it).
-      Put it there and reload, or choose the file now (<code>questions.js</code> or <code>questions.json</code>,
-      button or drag and drop). A chosen file is kept in this browser.</p>
-    <div class="actions"><button class="primary" data-act="pickData">Choose the questions file</button></div></div>`;
+    <p>Pick the <code>questions.json</code> that sits next to this page (or drop it here). Browsers don't let a page
+      opened by double-click read files on disk by itself, so this is needed once; the questions are then kept in
+      this browser and the page opens directly next time.</p>
+    <div class="actions"><button class="primary" data-act="pickData">Choose questions.json</button></div></div>`;
 }
 async function loadDataFile(file) {
   let d;
-  try {
-    const text = (await file.text()).trim();  // questions.json, or questions.js ("window.SNOWPRO_DATA = {...};")
-    d = JSON.parse(text.startsWith('{') ? text : text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
-  } catch { d = null; }
-  if (!validData(d)) { DATA ? toast('That is not a questions file from snowpro export') : showLoader('That file is not a questions file from snowpro export.'); return; }
+  try { d = JSON.parse(await file.text()); } catch { d = null; }
+  if (!validData(d)) { DATA ? toast('That is not a questions.json from snowpro export') : showLoader('That file is not a questions.json from snowpro export.'); return; }
   const kept = await idbSet('questions', d);
   useData(d, kept ? `${file.name} (saved in this browser)` : file.name);
   toast(`Loaded ${plural(d.questions.length, 'question')}`);
@@ -639,8 +625,8 @@ function viewData() {
       Loaded from: ${esc(DATA_SOURCE)}.</p>
     <table><tr><th>Domain</th><th class="num">Exam weight</th><th class="num">Questions</th></tr>${DOMAINS.map(d =>
       `<tr><td>${esc(d.id)} ${esc(d.name)}</td><td class="num">${d.weight}%</td><td class="num">${d.count}</td></tr>`).join('')}</table>
-    <div class="actions"><button data-act="pickData">Load another questions file</button>
-      <span class="small muted">Normally not needed: the page reads questions.js beside it each time it opens.</span></div></div>
+    <div class="actions"><button data-act="pickData">Load a newer questions.json</button>
+      <span class="small muted">After exporting new questions, if you open the page by double-click.</span></div></div>
   <div class="card"><h2>Your results</h2>
     <p>Progress is saved automatically in this browser: ${plural(store.attempts.length, 'answer')} in ${plural(store.sessions.length, 'batch', 'batches')}, ${store.bookmarks.size} saved.
       To continue on another computer or browser, download the CSV here and import it there. Importing merges; nothing is counted twice.</p>
@@ -810,7 +796,7 @@ document.addEventListener('change', e => {
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => {
   e.preventDefault();
-  const f = [...(e.dataTransfer?.files || [])].find(x => /\.(json|js)$/i.test(x.name));
+  const f = [...(e.dataTransfer?.files || [])].find(x => /\.json$/i.test(x.name));
   if (f) loadDataFile(f);
 });
 document.addEventListener('keydown', e => {
