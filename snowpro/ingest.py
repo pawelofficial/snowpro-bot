@@ -219,21 +219,24 @@ def ingest_verify(conn: sqlite3.Connection, job: sqlite3.Row, data: dict) -> dic
 def ingest_job(conn: sqlite3.Connection, job: sqlite3.Row, data: dict | None = None) -> dict:
     """Validate and store one job's answer; marks the job done/failed. Returns counts."""
     conn.commit()
-    conn.execute("SAVEPOINT ingest_job")  # all-or-nothing per job
+    # Take the write lock up front: a deferred transaction that reads first and writes later
+    # fails at once with "database is locked" if another worker commits in between (WAL).
+    conn.execute("BEGIN IMMEDIATE")  # all-or-nothing per job; waits out busy_timeout
     try:
         if data is None:
             data = json.loads(answer_path(job["job_id"]).read_text(encoding="utf-8-sig"))
         counts = (ingest_generate if job["kind"] == "generate" else ingest_verify)(conn, job, data)
     except (ValueError, KeyError, TypeError, AttributeError, json.JSONDecodeError) as exc:
-        conn.execute("ROLLBACK TO ingest_job")
-        conn.execute("RELEASE ingest_job")
+        conn.rollback()
         conn.execute("UPDATE jobs SET status='failed', error=?, updated_at=? WHERE job_id=?",
                      (f"ingest: {exc}", db.now(), job["job_id"]))
         conn.commit()
         return {"error": str(exc)}
+    except BaseException:
+        conn.rollback()
+        raise
     conn.execute("UPDATE jobs SET status='done', error=NULL, updated_at=? WHERE job_id=?",
                  (db.now(), job["job_id"]))
-    conn.execute("RELEASE ingest_job")
     conn.commit()
     return counts
 
