@@ -169,6 +169,10 @@ def export(verified_only: bool = False, include_failed: bool = False) -> None:
     json_path = config.DATA_DIR / "questions.json"
     payload = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "domains": domains, "questions": records}
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    # Same data as a script: a page opened from disk may load a <script> beside it, but not fetch a JSON file.
+    js_path = config.DATA_DIR / "questions.js"
+    js_path.write_text("window.SNOWPRO_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
+                       encoding="utf-8", newline="\n")
 
     csv_path = config.DATA_DIR / "questions.csv"
     letters = "ABCDEF"
@@ -186,4 +190,4 @@ def export(verified_only: bool = False, include_failed: bool = False) -> None:
                         *[r["option_rationales"].get(x, "") for x in letters], r["doc_url"],
                         r["evidence_quote"], r["verify_status"], r["verify_comment"]])
     verified = sum(r["verify_status"] == "pass" for r in records)
-    print(f"Exported {len(records)} questions ({verified} verified) to {json_path} and {csv_path}")
+    print(f"Exported {len(records)} questions ({verified} verified) to {js_path} (for study.html), {json_path} and {csv_path}")
